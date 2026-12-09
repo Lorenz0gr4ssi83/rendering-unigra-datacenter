@@ -2747,16 +2747,14 @@ function interniVisore( attiva ) {
 	scena.traverse( ( o ) => { if ( o.isMesh && /Involucro[ _]-[ _]/.test( ( o.name || '' ) + ' ' + ( o.parent && o.parent.name || '' ) ) ) { o.visible = ! attiva; n ++; } } );
 	if ( attiva && ! statoInterni ) {
 
-		statoInterni = { posizione: camera.position.clone(), bersaglio: controlli.target.clone(), fov: camera.fov, limiti: provaSenza.limiti };
+		// ordine di Lorenzo 18:2x: la visuale non cambia (niente volo), si spegne solo l'involucro
+		statoInterni = { limiti: provaSenza.limiti };
 		provaSenza.limiti = true;   // dentro l'edificio: niente spinta sopra il tetto (resta il limite sopra il terreno)
-		const v = CFG.vistaInterni;
-		volaA( { nome: '', posizione: new THREE.Vector3( ...v.posizione ), bersaglio: new THREE.Vector3( ...v.bersaglio ), fov: v.fov }, 2400 );
 
 	} else if ( ! attiva && statoInterni ) {
 
 		const s = statoInterni; statoInterni = null;
-		volaA( { nome: '', posizione: s.posizione, bersaglio: s.bersaglio, fov: s.fov }, 2400 );
-		setTimeout( () => { if ( ! statoInterni ) provaSenza.limiti = s.limiti; }, 2600 );
+		provaSenza.limiti = s.limiti;   // camera ferma dov'è
 
 	}
 	ombreValide = false; richiediRender();
