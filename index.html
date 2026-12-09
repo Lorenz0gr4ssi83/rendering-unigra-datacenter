@@ -2737,7 +2737,14 @@ async function completaScena() {
 	mostraCaricamento( false );
 	pronta = true;
 	// apparizione: dissolvenza dal nero e avvicinamento lento fino alla panoramica, poi modalità fotografica
-	const v0 = viste[ 0 ];
+	const v0 = ( () => {
+		const c = new THREE.Vector3( ( 4.67 + 92.0 ) / 2 + 49.998, 3.0, 283.598 - ( 109.4 + 342.3 ) / 2 );
+		const r = 0.5 * Math.hypot( 92.0 - 4.67, 342.3 - 109.4, 9.6 );
+		const fv = THREE.MathUtils.degToRad( FOV_BASE ) / 2, fh = Math.atan( Math.tan( fv ) * camera.aspect );
+		const d = r / Math.sin( Math.min( fv, fh ) ) * 0.92;
+		const dir = new THREE.Vector3( 0.55, 0.62, 0.56 ).normalize();
+		return { nome: '', posizione: c.clone().addScaledVector( dir, d ), bersaglio: c, fov: FOV_BASE };
+	} )();
 	const lontano = v0.posizione.clone().sub( v0.bersaglio ).multiplyScalar( 1.9 ).applyAxisAngle( new THREE.Vector3( 0, 1, 0 ), - 0.45 ).add( v0.bersaglio );
 	lontano.y = Math.max( lontano.y, v0.posizione.y * 1.2 );
 	const vistaIniziale = parametri.get( 'vista' ) ? viste[ + parametri.get( 'vista' ) ] : null;
