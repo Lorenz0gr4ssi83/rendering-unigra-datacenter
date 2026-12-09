@@ -1,0 +1,91 @@
+{
+ "fonte": {
+  "z17": "Esri World Imagery z17, tasselli sulla griglia del mosaico allineato (campagna_esri.json)",
+  "z16": "Esri World Imagery z16, tasselli sulla griglia del mosaico allineato (campagna_esri.json)",
+  "z13": "Esri World Imagery z13, tasselli sulla griglia del mosaico allineato (campagna_esri.json)",
+  "nota": "locale_a_mondo: similitudine SIFT+RANSAC (3481 punti) tra la foto del terreno del visore e l'ortofoto 2024 raccordata"
+ },
+ "allineamento": {
+  "corrispondenze_sift": 3481,
+  "residuo_medio_px_terreno": 0.16,
+  "m_per_px_terreno": 0.2655
+ },
+ "locale_a_mondo": [
+  [
+   0.9999130761630195,
+   1.9532732849130334e-06,
+   49.834543003204885
+  ],
+  [
+   1.964697639278564e-06,
+   -0.9994871960029517,
+   239.75548229581923
+  ]
+ ],
+ "z17": {
+  "file": "z17.jpg",
+  "mondo_a_uv": [
+   [
+    0.00023069778139633184,
+    1.2701526550775865e-06,
+    0.4217286452558425
+   ],
+   [
+    -1.2696145041864266e-06,
+    0.0002307960814286116,
+    0.5092496150310826
+   ]
+  ],
+  "tasselli": [
+   69843,
+   47378,
+   20
+  ],
+  "lato_m": 4334.6,
+  "m_per_px": 0.847
+ },
+ "z16": {
+  "file": "z16.jpg",
+  "mondo_a_uv": [
+   [
+    9.612407558180496e-05,
+    5.292302729489946e-07,
+    0.48822026885660114
+   ],
+   [
+    -5.290060434110113e-07,
+    9.616503392858815e-05,
+    0.5038540062629511
+   ]
+  ],
+  "tasselli": [
+   34914,
+   23682,
+   24
+  ],
+  "lato_m": 10403.1,
+  "m_per_px": 1.693
+ },
+ "z13": {
+  "file": "z13.jpg",
+  "mondo_a_uv": [
+   [
+    1.4418611337270747e-05,
+    7.938454094234919e-08,
+    0.5357330403284902
+   ],
+   [
+    -7.935090651165471e-08,
+    1.4424755089288221e-05,
+    0.5380781009394425
+   ]
+  ],
+  "tasselli": [
+   4355,
+   2951,
+   20
+  ],
+  "lato_m": 69353.8,
+  "m_per_px": 13.546
+ }
+}

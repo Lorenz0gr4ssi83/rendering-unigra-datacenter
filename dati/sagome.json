@@ -1,0 +1,38 @@
+{
+ "island_tree_01": {
+  "altezza_m": 5.02744660153985,
+  "larghezza_m": 4.8176796436309814,
+  "lato_immagine_m": 5.1279955335706475,
+  "pixel_pieni_%": 31.8,
+  "chioma": {
+   "cx": 0.499,
+   "cy": 0.5742,
+   "rx": 0.4619,
+   "ry": 0.4082
+  }
+ },
+ "island_tree_02": {
+  "altezza_m": 3.4066057968884706,
+  "larghezza_m": 4.207745313644409,
+  "lato_immagine_m": 4.291900219917298,
+  "pixel_pieni_%": 26.8,
+  "chioma": {
+   "cx": 0.501,
+   "cy": 0.5205,
+   "rx": 0.4854,
+   "ry": 0.3721
+  }
+ },
+ "island_tree_03": {
+  "altezza_m": 2.6150591848418117,
+  "larghezza_m": 2.9720709323883057,
+  "lato_immagine_m": 3.031512351036072,
+  "pixel_pieni_%": 24.4,
+  "chioma": {
+   "cx": 0.498,
+   "cy": 0.5713,
+   "rx": 0.4863,
+   "ry": 0.3564
+  }
+ }
+}
