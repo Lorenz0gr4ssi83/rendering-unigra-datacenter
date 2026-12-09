@@ -2844,10 +2844,6 @@ async function completaScena() {
 	inMovimento();
 	window.__visore = { pronta: true, viste: viste.map( ( v ) => v.nome ), modelli: statoModelli.map( ( s ) => ( { nome: s.voce.nome, file: s.voce.file, stato: s.stato } ) ) };
 	window.__visore.interni = interniVisore; window.__visore.richiediRender = richiediRender;
-	{ const L = new THREE.Box3( new THREE.Vector3( 70 + 49.998, 0.2, 283.598 - 96 ), new THREE.Vector3( 115 + 49.998, 3.5, 283.598 - 36 ) ); let nasc = 0;
-	  scena.traverse( ( o ) => { if ( ! o.isMesh || /Involucro|Sale|Uffici|Baie|tecnici/.test( o.name || '' ) ) return; const bb = new THREE.Box3().setFromObject( o ); const d = bb.getSize( new THREE.Vector3() );
-	    if ( d.y < 4.0 && Math.min( d.x, d.z ) < 1.0 && bb.intersectsBox( L ) ) { o.visible = false; nasc ++; } } );   // recinzioni del modello generale sulla corsia dei camion (ordine di Lorenzo 19:10)
-	  window.__recinzioniNascoste = nasc; }
 	window.__visore.vai =( p, b ) => { camera.position.set( ...p ); controlli.target.set( ...b ); controlli.update(); ombreValide = false; richiediRender(); };
 	window.__visore.camera = () => ( { posizione: camera.position.toArray().map( ( x ) => +x.toFixed( 2 ) ), bersaglio: controlli.target.toArray().map( ( x ) => +x.toFixed( 2 ) ), volo: !! volo } );
 
