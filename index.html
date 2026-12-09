@@ -294,24 +294,25 @@ body.trascina::after { content: "Rilascia qui la cartella dei modelli"; position
   #modo { right: 4px; bottom: 4px; font-size: 11px; }
   #intro .barra { right: 10px; bottom: 10px; }
 }
+#intro, #b-introduzione { display: none !important; }
 </style>
 </head>
 <body class="senza-viste">
 <canvas id="tela" tabindex="0"></canvas>
 <div id="velo"></div>
 
-<div id="colonna"><div id="testata" class="pannello"><div id="titolo"></div><div id="sottotitolo">Vista interattiva tridimensionale</div></div>
+<div id="colonna"><div id="testata" class="pannello"><div id="titolo"></div><div id="sottotitolo"></div></div>
 <div id="viste" class="pannello"><h2>Punti di vista</h2><div id="elenco-viste"></div></div></div>
 
 <div id="comandi" class="pannello">
-  <button id="b-introduzione" class="voce-nav" title="Rivedi il video introduttivo">Introduzione</button>
+  <button id="b-introduzione" class="nascosto" hidden></button>
   <button id="b-viste" title="Apri o chiudi l'elenco dei punti di vista (tasti 1–9 e 0)">Punti di vista</button>
   <button id="b-modelli" title="Modelli caricati">Modelli</button>
   <button id="b-dof" title="Profondità di campo">Profondità di campo</button>
   <button id="b-immagine" title="Salva l'immagine della vista attuale">Salva immagine</button>
   <button id="b-schermo" title="Schermo intero (tasto F)">Schermo intero</button>
   <button id="b-galleria" class="voce-nav" title="Immagini del progetto">Galleria</button>
-  <button id="b-capannone" class="voce-nav" title="Mostra gli interni del data center">Nascondi capannone</button>
+  <button id="b-interni" class="voce-nav" title="Mostra gli interni del data center">Interni</button>
 </div>
 
 <div id="pannello-modelli" class="pannello nascosto">
@@ -320,8 +321,8 @@ body.trascina::after { content: "Rilascia qui la cartella dei modelli"; position
   <div class="azioni"><button class="pulsante" id="b-modelli-cartella">Carica da un'altra cartella</button><button class="pulsante" id="b-chiudi-modelli">Chiudi</button></div>
 </div>
 
-<div id="aiuto" class="pannello"><b>Tasto sinistro</b> ruota &nbsp; <b>Tasto destro</b> sposta &nbsp; <b>Rotella</b> avvicina &nbsp; <b>Doppio clic</b> centra sul punto &nbsp; <b>1–9 e 0</b> punti di vista da 1 a 10</div>
-<div id="modo">Navigazione</div>
+<div id="aiuto" class="pannello"></div>
+<div id="modo"></div>
 
 <div id="caricamento" class="pannello centro">
   <h1>Caricamento dei modelli</h1>
@@ -343,9 +344,9 @@ body.trascina::after { content: "Rilascia qui la cartella dei modelli"; position
 </div>
 
 
-<div id="intro">
-  <video id="video-intro" src="video_intro.mp4" playsinline preload="auto"></video>
-  <div class="barra"><button id="b-audio" class="nascosto">Attiva l'audio</button><button id="b-salta">Salta ›</button></div>
+<div id="intro" class="via nascosto">
+  <video id="video-intro" preload="none"></video>
+  <div class="barra"><button id="b-audio" class="nascosto">Attiva l'audio</button><button id="b-salta" class="nascosto"></button></div>
 </div>
 <div id="galleria" class="nascosto">
   <div class="testa"><span></span><button class="pulsante" id="b-chiudi-galleria">Torna al modello 3D</button></div>
@@ -395,7 +396,7 @@ $( 'b-interni' ).addEventListener( 'click', () => {
 } );
 	$( 'foto-nord' ).addEventListener( 'error', () => { $( 'foto-nord' ).classList.add( 'nascosto' ); $( 'foto-assente' ).classList.remove( 'nascosto' ); } );
 	window.__presentazione = { chiudiIntro, apriIntro, introChiusa: () => chiuso };
-	if ( v.error ) chiudiIntro(); else avvia();
+	chiudiIntro();   // senza video: si parte subito sul modello 3D
 	// modelli, texture e cielo incorporati nella pagina: diventano file per il visore (come una cartella scelta a mano)
 	window.__incorporati = () => Promise.all( [ ...document.querySelectorAll( 'script.incorporato' ) ].map( async ( s ) => {
 		const r = await fetch( s.dataset.src || ( 'data:application/octet-stream;base64,' + s.textContent.trim() ) );
@@ -2736,7 +2737,14 @@ async function completaScena() {
 	mostraCaricamento( false );
 	pronta = true;
 	// apparizione: dissolvenza dal nero e avvicinamento lento fino alla panoramica, poi modalità fotografica
-	const v0 = viste[ 0 ];
+	const v0 = ( () => {
+		const c = new THREE.Vector3( ( 4.67 + 92.0 ) / 2 + 49.998, 3.0, 283.598 - ( 109.4 + 342.3 ) / 2 );
+		const r = 0.5 * Math.hypot( 92.0 - 4.67, 342.3 - 109.4, 9.6 );
+		const fv = THREE.MathUtils.degToRad( FOV_BASE ) / 2, fh = Math.atan( Math.tan( fv ) * camera.aspect );
+		const d = r / Math.sin( Math.min( fv, fh ) ) * 0.92;
+		const dir = new THREE.Vector3( 0.55, 0.62, 0.56 ).normalize();
+		return { nome: '', posizione: c.clone().addScaledVector( dir, d ), bersaglio: c, fov: FOV_BASE };
+	} )();
 	const lontano = v0.posizione.clone().sub( v0.bersaglio ).multiplyScalar( 1.9 ).applyAxisAngle( new THREE.Vector3( 0, 1, 0 ), - 0.45 ).add( v0.bersaglio );
 	lontano.y = Math.max( lontano.y, v0.posizione.y * 1.2 );
 	const vistaIniziale = parametri.get( 'vista' ) ? viste[ + parametri.get( 'vista' ) ] : null;
