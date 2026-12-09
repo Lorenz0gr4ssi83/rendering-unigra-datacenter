@@ -272,6 +272,29 @@ body.trascina::after { content: "Rilascia qui la cartella dei modelli"; position
 
 #b-interni.attivo { background: rgba(217,178,106,.85); color: #1b1b1b; }
 #testata, #aiuto, #modo { display: none !important; }
+
+@media (max-width: 760px) {
+  #comandi { left: 6px; right: 6px; top: 6px; flex-wrap: wrap; justify-content: center; gap: 4px; }
+  #comandi button { font-size: 12px; padding: 8px 9px; min-height: 38px; white-space: normal; line-height: 1.15; }
+  #colonna { left: 6px; right: 6px; width: auto; top: 112px; bottom: auto; max-height: 45vh; }
+  #titolo { font-size: 14px; } #sottotitolo { font-size: 11px; }
+  #aiuto { left: 6px; right: 6px; bottom: 42px; font-size: 11px; white-space: normal; }
+  #modo { right: 6px; bottom: 6px; max-width: calc(100vw - 12px); font-size: 11px; white-space: normal; }
+  .centro { width: calc(100vw - 20px); max-height: calc(100vh - 20px); overflow: auto; padding: 14px; }
+  #intro .barra { right: 10px; bottom: 10px; left: 10px; justify-content: flex-end; flex-wrap: wrap; }
+  #intro .barra button { padding: 10px 16px; }
+  #galleria .testa { padding: 10px 12px; } #galleria .opere { padding: 10px; }
+  #galleria img { max-width: calc(100vw - 20px); }
+}
+@media (max-height: 480px) {
+  #comandi { top: 4px; right: 4px; left: auto; max-width: calc(100vw - 8px); flex-wrap: wrap; justify-content: flex-end; }
+  #comandi button { font-size: 11px; padding: 6px 8px; min-height: 32px; }
+  #colonna { top: 4px; left: 4px; width: 260px; bottom: 40px; max-height: none; }
+  #aiuto { display: none; }
+  #modo { right: 4px; bottom: 4px; font-size: 11px; }
+  #intro .barra { right: 10px; bottom: 10px; }
+}
+#intro, #b-introduzione { display: none !important; }
 </style>
 </head>
 <body class="senza-viste">
@@ -282,7 +305,7 @@ body.trascina::after { content: "Rilascia qui la cartella dei modelli"; position
 <div id="viste" class="pannello"><h2>Punti di vista</h2><div id="elenco-viste"></div></div></div>
 
 <div id="comandi" class="pannello">
-  <button id="b-introduzione" class="voce-nav" title="Rivedi il video introduttivo">Introduzione</button>
+  <button id="b-introduzione" class="nascosto" hidden></button>
   <button id="b-viste" title="Apri o chiudi l'elenco dei punti di vista (tasti 1–9 e 0)">Punti di vista</button>
   <button id="b-modelli" title="Modelli caricati">Modelli</button>
   <button id="b-dof" title="Profondità di campo">Profondità di campo</button>
@@ -321,9 +344,9 @@ body.trascina::after { content: "Rilascia qui la cartella dei modelli"; position
 </div>
 
 
-<div id="intro">
-  <video id="video-intro" src="video_intro.mp4" playsinline preload="auto"></video>
-  <div class="barra"><button id="b-audio" class="nascosto">Attiva l'audio</button><button id="b-salta">Salta ›</button></div>
+<div id="intro" class="via nascosto">
+  <video id="video-intro" preload="none"></video>
+  <div class="barra"><button id="b-audio" class="nascosto">Attiva l'audio</button><button id="b-salta" class="nascosto"></button></div>
 </div>
 <div id="galleria" class="nascosto">
   <div class="testa"><span></span><button class="pulsante" id="b-chiudi-galleria">Torna al modello 3D</button></div>
@@ -373,7 +396,7 @@ $( 'b-interni' ).addEventListener( 'click', () => {
 } );
 	$( 'foto-nord' ).addEventListener( 'error', () => { $( 'foto-nord' ).classList.add( 'nascosto' ); $( 'foto-assente' ).classList.remove( 'nascosto' ); } );
 	window.__presentazione = { chiudiIntro, apriIntro, introChiusa: () => chiuso };
-	if ( v.error ) chiudiIntro(); else avvia();
+	chiudiIntro();   // senza video: si parte subito sul modello 3D
 	// modelli, texture e cielo incorporati nella pagina: diventano file per il visore (come una cartella scelta a mano)
 	window.__incorporati = () => Promise.all( [ ...document.querySelectorAll( 'script.incorporato' ) ].map( async ( s ) => {
 		const r = await fetch( s.dataset.src || ( 'data:application/octet-stream;base64,' + s.textContent.trim() ) );
